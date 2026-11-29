@@ -1,9 +1,9 @@
-# DevFlow - System Architrcture
+# DevFlow - System Architecture
 
 ## 1. Project Overview
 
-DevFlow is an automated platfrom for building,
-deploying, and moitoring applications.
+DevFlow is an automated platform for building,
+deploying, and monitoring applications.
 
 ## 2. Application Components
 
@@ -26,7 +26,12 @@ flowchart TD
     Developer --> GitHub
     GitHub --> Actions[GitHub Actions]
     Actions --> Tests[Automated Tests]
-    Tests --> Docker[Docker Build]
+
+    Tests --> Decision{Tests Passed?}
+
+    Decision -->|Yes| Docker[Docker Build]
+    Decision -->|No| Fail[Tests Failed]
+
     Docker --> Deploy[Deployment]
 
     Deploy --> Frontend
@@ -39,3 +44,4 @@ flowchart TD
     Frontend --> Monitoring
     Backend --> Monitoring
     ML --> Monitoring
+```
