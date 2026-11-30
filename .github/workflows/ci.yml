@@ -23,4 +23,4 @@ jobs:
         test -d monitoring
         test -d tests
 
-        echo "Project structure is valid."
+        echo "Project structure is valid!"
