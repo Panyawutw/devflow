@@ -2,25 +2,28 @@ name: DevFlow CI
 
 on:
   push:
-    branches: [main]
-    pull_request:
-      branches: [main]
+    branches: 
+      - main
+
+  pull_request:
+    branches: 
+      - main
 
 jobs:
   project-check:
-  runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
 
-  steps:
-    - name: Checkout Repository
-      uses: actions/checkut@v4
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-    - name: Check Project Structure
-      run: |
-        test -d application/feontend
-        test -d application/backend
-        test -d application/ml-service
-        test -d infrastructure
-        test -d monitoring
-        test -d tests
+      - name: Check Project Structure
+        run: |
+          test -d application/frontend
+          test -d application/backend
+          test -d application/ml-service
+          test -d infrastructure
+          test -d monitoring
+          test -d tests
 
-        echo "Project structure is valid!"
+          echo "Project structure is valid!"
