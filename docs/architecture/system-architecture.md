@@ -30,7 +30,9 @@ flowchart TD
     Tests --> Decision{Tests Passed?}
 
     Decision -->|Yes| Docker[Docker Build]
-    Decision -->|No| Fail[Tests Failed]
+    Decision -->|No| Stop[Stop Workflow]
+
+    Stop --> Notify[Notify Developer]
 
     Docker --> Deploy[Deployment]
 
